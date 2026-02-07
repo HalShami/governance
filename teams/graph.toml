@@ -1,0 +1,19 @@
+name = "Graph"
+slug = "graph"
+website-slug = "graph"
+description = """
+Graph has been turned into a testing site for the **new** auth system.
+"""
+contributing-guide = "DO NOT join this team!"
+maintainers = [
+    "Yuxiang-Huang",
+]
+contributors = [
+    "Yuxiang-Huang",
+]
+repos = [
+    "ScottyLabs/graph",
+]
+slack-channel-ids = [
+    "C0A03GYAP3R",
+]

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ScottyLabs Governance Visualizer" />
+
+    <title>Visualizer</title>
+    <script src="https://unpkg.com/d3@7"></script>
+    <script src="https://unpkg.com/force-graph"></script>
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #graph {
+            width: 100%;
+            height: 100vh;
+        }
+
+        #view-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+
+        #legend {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="graph"></div>
+
+    <div id="legend">
+        <span style="color:#4CAF50;">● Contributor</span><br />
+        <span style="color:#2196F3;">● Team</span><br />
+    </div>
+
+    <script>
+        const datasets = {{ graph_data | json | safe }};
+
+        const OFFSET = 10;
+        const NODE_COLORS = {
+            Contributor: "#4CAF50", // Green
+            Team: "#2196F3",        // Blue
+        };
+
+        // Initialize with default graph
+        const graph = ForceGraph()
+            (document.getElementById("graph"))
+            .nodeColor(node => NODE_COLORS[node.nodeType])
+            .nodeLabel(node => {
+                // Don't use the scoped id for nodes
+                switch (node.nodeType) {
+                    case "Contributor":
+                        return node.fullName;
+                    case "Team":
+                        return node.name;
+                    default:
+                        return node.id;
+                }
+            })
+            .nodeVal(node => {
+                // Size node based on number of connections
+                const links = graph.graphData().links;
+                const connectionCount = links.filter(link =>
+                    link.source.id === node.id || link.target.id === node.id
+                ).length;
+                return 4 + connectionCount * 1.5;
+            });
+
+        // Prevent node overlap
+        graph.d3Force("collide", d3.forceCollide().radius(n => graph.nodeVal()(n) + OFFSET));
+        graph.d3Force("link").strength(0.25);
+        graph.d3VelocityDecay(0.2);
+
+        // Add links
+        graph.onNodeClick(node => {
+            const username = encodeURIComponent(node.githubUsername);
+            const name = encodeURIComponent(node.name);
+
+            let url = '';
+
+            switch (node.nodeType) {
+                case "Contributor":
+                    url = `https://github.com/orgs/ScottyLabs/people/${username}`;
+                    break;
+                case "Team":
+                    const slug = node.name.replace(" ", "-").toLowerCase();
+                    url = `https://github.com/orgs/ScottyLabs/teams/${slug}`;
+                    break;
+            }
+
+            if (url) window.open(url, "_blank");
+        });
+
+        graph.onNodeHover(node => {
+            document.body.style.cursor = node ? "pointer" : "default";
+        });
+
+        // Initial render + select listener
+        function updateGraph(datasetKey) {
+            graph.graphData(datasets[datasetKey]);
+            graph.d3ReheatSimulation();
+        }
+
+        updateGraph("default");
+
+        document.getElementById("relationship-filter").addEventListener("change", function (e) {
+            updateGraph(e.target.value);
+        });
+    </script>
+</body>
+
+</html>

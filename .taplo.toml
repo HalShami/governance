@@ -1,0 +1,28 @@
+[formatting]
+trailing_newline = true
+indent_string = "    "
+
+# the above options agree with .editorconfig and are only specified so that
+# taplo-cli can use them in CI
+
+[[rule]]
+include = ["contributors/*.toml", "teams/*.toml"]
+
+[rule.formatting]
+array_auto_expand = true
+array_trailing_comma = true
+column_width = 12
+
+[[rule]]
+include = ["contributors/*.toml"]
+
+[rule.schema]
+path = "./__meta/schemas/contributor.schema.json"
+enabled = true
+
+[[rule]]
+include = ["teams/*.toml"]
+
+[rule.schema]
+path = "./__meta/schemas/team.schema.json"
+enabled = true

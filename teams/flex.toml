@@ -1,0 +1,36 @@
+name = "Flex"
+slug = "flex"
+description = """
+Flex team, short for Frontend Landing EXperience, is responsible for maintaining
+ScottyLabs's public-facing websites, including the main website at ScottyLabs.org,
+the TartanHacks landing page, and the Nova landing page.
+"""
+contributing-guide = """
+Message in the #tech-23-flex Slack channel if you are interested! We
+recommend you to have at least a year of experience in CSS, tailwind CSS, or other
+equivalent frontend styling language before joining. However, there's no formal
+application process, so you can still work on something if you put in the time
+to learn frontend development well!
+"""
+maintainers = [
+    "cirex-web",
+]
+contributors = [
+    "cirex-web",
+]
+repos = [
+    "ScottyLabs/web",                      # ScottyLabs.org Website
+    "ScottyLabs/tartanhacks-landing-2026", # TartanHacks Landing Page
+    "ScottyLabs/nova",                     # Nova Landing Page
+    "ScottyLabs/tartanhacks-old",          # TartanHacks Landing Page Pre-2026
+]
+slack-channel-ids = [
+    "C08MAT652CE",
+]
+remove-unlisted = false
+sync-github = false
+
+# Flex websites are open to the public, so they should never need oidc clients
+# for authentication nor secrets population.
+create-oidc-clients = false
+secrets-population-layout = "none"

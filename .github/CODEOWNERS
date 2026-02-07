@@ -1,0 +1,37 @@
+# Auto-generated CODEOWNERS file from __meta/synchronizer/synchronizer/services/sync_codeowners.py
+
+# Default owners are the maintainers of the governance team
+* @Yuxiang-Huang
+
+# Default owner of the teams directory is the tech director
+teams @Yuxiang-Huang
+
+# The codeowners of each team file are the maintainers of the team
+
+teams/cmucal.toml @qianxuege
+
+teams/cmucourses.toml @ap-1 @xavilien
+
+teams/cmueats.toml @cirex-web @laasyaaki
+
+teams/cmumaps.toml @JettChenT @Yuxiang-Huang @ellylai @luke992 @romycyy @tsurbs
+
+teams/corgi.toml @kath45823
+
+teams/events-api.toml @Yuxiang-Huang
+
+teams/flex.toml @cirex-web
+
+teams/governance.toml @Yuxiang-Huang
+
+teams/graph.toml @Yuxiang-Huang
+
+teams/internal-tooling.toml @TenType @Yuxiang-Huang @ap-1
+
+teams/leadership.toml @ScottyLabsDeploy @Yuxiang-Huang @ap-1 @tsurbs @xavilien
+
+teams/lost-and-found.toml @axgu
+
+teams/sl-ai.toml @ellylai
+
+teams/terrier.toml @ap-1

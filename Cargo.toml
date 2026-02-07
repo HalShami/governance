@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["__meta/validators/*", "__meta/visualizer"]
+
+[workspace.package]
+license = "Apache-2.0"
